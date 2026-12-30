@@ -1,0 +1,197 @@
+CASES OFFICE: the steps that I typed
+✅ done   👉 do this now   ⬜ later
+📧 it was in Pinky's email   📋 it is in the job description   🎤 they asked it in an interview   ⭐ most important
+
+The app:   SQL keeps the cases  →  Spring sends them  →  React shows them
+Remember:  you keep code by rebuilding it. Learn the logic, not just the syntax.
+
+
+PART 1: SQL (in the terminal)
+
+✅ STEP 1: install PostgreSQL
+      brew install postgresql@18
+
+✅ STEP 2: start PostgreSQL
+      brew services start postgresql@18
+
+✅ STEP 3: make a database for this app
+      createdb cases_office      make a database
+      dropdb cats                delete a database (be careful: there is no undo)
+      psql -l                    show all the databases
+
+✅ STEP 4: write a table in the file cases.sql
+      CREATE TABLE cases ( name text, days int );
+
+✅ STEP 5: run the file. PostgreSQL reads it and makes the table
+      psql -d cases_office -f cases.sql
+
+✅ STEP 6: put two cases in the table, and delete the old table first
+      INSERT INTO cases VALUES ('Juanchito', 4);
+      DROP TABLE IF EXISTS cases;
+
+✅ STEP 7: run the file again. now you can run it many times
+      psql -d cases_office -f cases.sql
+
+✅ STEP 8: read the cases
+      SELECT * FROM cases;
+
+✅ STEP 9: give each case a number                   primary key                             📧 🎤 Michael
+      id int PRIMARY KEY,
+
+✅ STEP 10: put the numbers in the two INSERT lines
+      INSERT INTO cases VALUES (1, 'Juanchito', 4);
+
+✅ STEP 11: run the file
+      psql -d cases_office -f cases.sql
+
+✅ STEP 12: a second table, for the officers
+      CREATE TABLE officers ( id int PRIMARY KEY, name text );
+
+✅ STEP 13: delete the old officers table too
+      DROP TABLE IF EXISTS officers;
+
+✅ STEP 14: put two officers in the table
+      INSERT INTO officers VALUES (42, 'Rosa');
+      INSERT INTO officers VALUES (21, 'Luis');
+
+✅ STEP 15: say which officer has each case          foreign key                             📧 🎤 Michael
+      officer_id int REFERENCES officers(id)
+
+✅ STEP 16: give each case its officer
+      INSERT INTO cases VALUES (1, 'Juanchito', 4, 42);
+      INSERT INTO cases VALUES (2, 'Ana', 30, 21);
+
+✅ STEP 17: run the file
+      psql -d cases_office -f cases.sql
+
+✅ STEP 18: read the two tables together                      join                                    📧
+      SELECT cases.name, officers.name
+      FROM cases JOIN officers ON cases.officer_id = officers.id;
+
+✅ STEP 19: run the file
+      psql -d cases_office -f cases.sql
+
+✅ STEP 20: the first name and the last name, in two columns
+      first_name text,
+      last_name text,
+
+✅ STEP 21: write the last names in the two INSERT lines
+      INSERT INTO cases VALUES (1, 'Juanchito', 'Hernandez', 4, 42);
+      INSERT INTO cases VALUES (2, 'Ana', 'Lopez', 30, 21);
+
+✅ STEP 22: a third case, for the search
+      INSERT INTO cases VALUES (3, 'Melissa', 'Fernandez', 12, 42);
+      INSERT INTO cases VALUES (4, 'Ana', 'Hernandez', 9, 21);
+
+✅ STEP 23: the join uses the two new columns
+      SELECT cases.last_name, cases.first_name, officers.name
+
+✅ STEP 24: run the file
+      psql -d cases_office -f cases.sql
+
+✅ STEP 26: search by last name. the first name is optional   WHERE, IS NULL                             🎤 Jimmy
+      SELECT * FROM cases WHERE last_name = 'Hernandez';
+
+✅ STEP 27: run the file
+      psql -d cases_office -f cases.sql
+
+✅ STEP 28: the search gets the last name from outside
+      PREPARE find_cases(text) AS SELECT * FROM cases WHERE last_name = $1;
+
+✅ STEP 29: call the search
+      EXECUTE find_cases('Hernandez');
+
+✅ STEP 30: run the file
+      psql -d cases_office -f cases.sql
+
+✅ STEP 31: a second input: the first name
+      PREPARE find_cases(text, text) AS SELECT * FROM cases WHERE last_name = $1 AND first_name = $2;
+
+✅ STEP 32: call the search with two inputs
+      EXECUTE find_cases('Ana','Hernandez');
+
+✅ STEP 33: run the file
+      psql -d cases_office -f cases.sql
+
+✅ STEP 34: call the search with no first name
+      EXECUTE find_cases(null,'Hernandez');
+
+✅ STEP 35: run the file, and find the problem
+      psql -d cases_office -f cases.sql
+
+✅ STEP 36: when the first name is empty, show all of them
+      PREPARE find_cases(text, text) AS SELECT * FROM cases WHERE ($1 IS NULL OR first_name = $1) AND last_name = $2;
+
+✅ STEP 37: run the file
+      psql -d cases_office -f cases.sql
+
+
+PART 2: GIT (save the work)   📧
+
+✅ STEP 38: start Git in this folder                                                                  📧
+      git init
+      git status
+
+✅ STEP 39: choose the files for the commit
+      git add cases.sql steps.txt
+
+👉 STEP 40: make the first commit                                                                     📧
+
+PART 3: SPRING (Java, with Gradle)   ⭐ 📧
+⬜ make the project, and run it                      Gradle, Spring Boot                     📧
+⬜ read the cases from SQL                                                                   📧
+⬜ send them as JSON                                 GET  /cases                             📧
+⬜ save a new case                                   POST /cases                             📧
+⬜ each class has one job                            @Controller, @Service, @Repository      📧
+⬜ how Spring finds them                             @ComponentScan                          📧
+⬜ give a class the things it needs                  dependency injection                       🎤 Michael
+⬜ save all or nothing                               @Transactional                          📧
+⬜ only the late cases, in Java                      streams and lambdas                     📧 🎤 Michael
+⬜ where does this case go?                          if, else if                                🎤 Stacey
+⬜ check the data in Java too                        400                                        🎤 Jimmy
+⬜ send only what the page needs                     DTO                                        🎤 Jimmy
+⬜ interface or abstract class? private and getters? static                                     🎤 Jimmy
+⬜ write what the app does while it runs             logs (REI: Splunk, New Relic)           📧 📋
+
+PART 4: JAVA TESTS   📧
+⬜ unit test or integration test? why write them?                                               🎤 Jimmy
+⬜ write the test first, then the code                                                          🎤 Jimmy
+⬜ one test for a good answer, and one for an error  JUnit 5                                 📧
+⬜ one test with Spring and SQL together             integration test                        📋
+⬜ see how an old test looks                         JUnit 4                                 📧
+
+PART 5: REACT (TypeScript)   ⭐ 📧
+⬜ make the project, and run it                      Node, npm                               📧
+⬜ the type of a case                                name: string, days: number              📧
+⬜ the title and the list                            function component                      📧
+⬜ the button "Only late"                            useState                                📧
+⬜ the form, and what the button does                onSubmit                                   🎤 Jimmy
+⬜ the name is empty: show an error on the page      useState, trim                             🎤 Jimmy
+⬜ one piece that you use many times                 component, props                        📋
+⬜ make the page look good, on a phone too           HTML, CSS                               📧 📋
+⬜ test the button                                   React Testing Library, Jest             📧
+
+PART 6: CONNECT THE PARTS (HTTP and JSON)
+⬜ React gets the cases from Spring                  useEffect, fetch, GET or POST?             🎤 Jimmy
+⬜ the form sends a new case to Spring               onSubmit, POST
+⬜ show an error when Spring says no
+⬜ who is this user? send a token                    Authorization: Bearer                      🎤 Jimmy
+⬜ a bug: in the page, in Java, or in the database?                                             🎤 Stacey
+⬜ stop the code and look inside                     debugger in VS Code, Chrome DevTools    📧
+
+PART 7: WORK LIKE A TEAM (GitHub)
+⬜ make a branch, push it, open a pull request
+⬜ read the code of another person, and comment      code review                             📋
+⬜ the tests run by themselves after each push       CI/CD (REI: Jenkins)                    📋 🎤 October 15
+
+PART 8: MORE LIKE REI
+⬜ 500 invented cases, with search and filters
+⬜ make a search fast                                index                                   📧 🎤 Michael
+      with the 500 cases: the same search without the index, and then with it. see the difference
+⬜ a robot clicks on the page, like a user           smoke test, Playwright (they use it)
+⬜ a short look at AngularJS 1 (old code)            modules, directives, controllers        📧
+⬜ open the project one time in Eclipse                                                      📧
+⬜ only if there is time                             Hibernate, Lombok, Resilience4J         📧
+⬜ tests that a person can read, in English          Cucumber, Selenium                      📋
+⬜ only know what they are                           Docker, Kubernetes, AWS, microservices  📋
+⬜ only know the words                               Agile, sprint, stand-up                 📋

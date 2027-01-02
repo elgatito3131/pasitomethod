@@ -1,0 +1,34 @@
+// ✅ STEP 42 (Spring step 1): say which plugins your project needs
+// 🧩 SYNTAX:
+//     plugins {
+//         id 'name'
+//         id 'name' version 'number'
+//     }
+// a plugin adds a function to Gradle. java = it can build Java. org.springframework.boot = it can run Spring
+
+// ✅ STEP 43 (Spring step 2): say where Gradle gets the libraries
+// 🧩 SYNTAX:
+//     repositories {
+//         place()
+//     }
+// the place is   mavenCentral   = a big public store of Java libraries, on the internet
+// a library = code that other people wrote, and you use it. Spring is a library
+
+plugins {
+id 'java'
+id 'org.springframework.boot' version "4.2.1"
+}
+
+
+repositories {
+    mavenCentral()
+}
+
+// 👉 STEP 44 (Spring step 3): say which library you need
+// 🧩 SYNTAX:     (CAPITALS = write your value there)
+//     dependencies {
+//         implementation 'GROUP:NAME:VERSION'
+//     }
+// GROUP   = org.springframework.boot
+// NAME    = spring-boot-starter-webmvc     (webmvc = Spring for web pages)
+// VERSION = 4.2.1

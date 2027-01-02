@@ -178,6 +178,15 @@
 -- ✅ STEP 39: choose the files that you want to save. in the terminal:     git add cases.sql steps.txt
 -- then look again:     git status     (green = ready for the commit)
 
+-- ✅ STEP 40: save this version. first add the files again, because I wrote this step in them:     git add cases.sql steps.txt
+-- then, with a message in your own words. like this, with cats:     git commit -m "add the cats table and the search by color"
+-- commit = one saved version. -m = the message: what you did
+-- then look at it:     git log --oneline
+
+-- ✅ STEP 41: send your saved version to GitHub. first connect the folder:     git remote add origin https://github.com/elgatito3131/pasitomethod.git
+-- then send it:     git push -u origin main
+-- origin = the short name of the GitHub address. push = send your commits there
+
 -- ================ THE CODE ================
 
 DROP TABLE IF EXISTS cases;
@@ -213,7 +222,29 @@ PREPARE find_cases(text, text) AS SELECT * FROM cases WHERE ($1 IS NULL OR first
 
 EXECUTE find_cases(null,'Hernandez');
 
--- 👉 STEP 40: save this version. first add the files again, because I wrote this step in them:     git add cases.sql steps.txt
--- then, with a message in your own words. like this, with cats:     git commit -m "add the cats table and the search by color"
--- commit = one saved version. -m = the message: what you did
--- then look at it:     git log --oneline
+
+
+
+
+
+
+
+
+
+-- Count all cases.
+SELECT COUNT(*) AS total_cases FROM cases;
+-- Count cases by last name.
+SELECT last_name, COUNT(*) AS total_cases FROM cases GROUP BY last_name;
+-- Find the five most common last names.
+SELECT last_name, COUNT(*) AS total_cases FROM cases WHERE last_name IS NOT NULL GROUP BY last_name ORDER BY total_cases DESC, last_name LIMIT 5;
+-- Count cases with no last name.
+SELECT COUNT(*) AS cases_without_last_name FROM cases WHERE last_name IS NULL;
+-- Count cases with no first name.
+SELECT COUNT(*) AS cases_without_first_name FROM cases WHERE first_name IS NULL;
+
+-- Count cases missing a first or last name.
+SELECT COUNT(*) AS cases_with_missing_names FROM cases WHERE first_name IS NULL OR last_name IS NULL;
+-- Count cases where both names are missing.
+SELECT COUNT(*) AS cases_missing_both_names FROM cases WHERE first_name IS NULL AND last_name IS NULL;
+-- Count cases where both first and last names are present.
+SELECT COUNT(*) AS cases_with_both_names FROM cases WHERE first_name IS NOT NULL AND last_name IS NOT NULL;

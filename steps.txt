@@ -135,10 +135,16 @@ PART 2: GIT (save the work)   📧
 ✅ STEP 39: choose the files for the commit
       git add cases.sql steps.txt
 
-👉 STEP 40: make the first commit                                                                     📧
+✅ STEP 40: make the first commit                                                                     📧
+      git commit -m "this is the step process"
+
+✅ STEP 41: send it to GitHub
+      git remote add origin https://github.com/elgatito3131/pasitomethod.git
+      git push -u origin main
 
 PART 3: SPRING (Java, with Gradle)   ⭐ 📧
-⬜ make the project, and run it                      Gradle, Spring Boot                     📧
+👉 STEP 42 (Spring step 1): make the project, and run it                      Gradle, Spring Boot                     📧
+
 ⬜ read the cases from SQL                                                                   📧
 ⬜ send them as JSON                                 GET  /cases                             📧
 ⬜ save a new case                                   POST /cases                             📧

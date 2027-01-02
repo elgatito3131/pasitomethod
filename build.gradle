@@ -14,6 +14,15 @@
 // the place is   mavenCentral   = a big public store of Java libraries, on the internet
 // a library = code that other people wrote, and you use it. Spring is a library
 
+// ✅ STEP 44 (Spring step 3): say which library you need
+// 🧩 SYNTAX:     (CAPITALS = write your value there)
+//     dependencies {
+//         implementation 'GROUP:NAME:VERSION'
+//     }
+// GROUP   = org.springframework.boot
+// NAME    = spring-boot-starter-webmvc     (webmvc = Spring for web pages)
+// VERSION = 4.2.1
+
 plugins {
 id 'java'
 id 'org.springframework.boot' version "4.2.1"
@@ -24,11 +33,7 @@ repositories {
     mavenCentral()
 }
 
-// 👉 STEP 44 (Spring step 3): say which library you need
-// 🧩 SYNTAX:     (CAPITALS = write your value there)
-//     dependencies {
-//         implementation 'GROUP:NAME:VERSION'
-//     }
-// GROUP   = org.springframework.boot
-// NAME    = spring-boot-starter-webmvc     (webmvc = Spring for web pages)
-// VERSION = 4.2.1
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc:4.2.1'
+}

@@ -188,6 +188,7 @@ PART 6: CONNECT THE PARTS (HTTP and JSON)
 PART 7: WORK LIKE A TEAM (GitHub)
 ⬜ make a branch, push it, open a pull request
 ⬜ read the code of another person, and comment      code review                             📋
+⬜ tell Git which folders it must not save              .gitignore
 ⬜ the tests run by themselves after each push       CI/CD (REI: Jenkins)                    📋 🎤 October 15
 
 PART 8: MORE LIKE REI
